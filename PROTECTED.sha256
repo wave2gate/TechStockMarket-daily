@@ -1,0 +1,6 @@
+# 受保護檔案雜湊（sha256，已去除換行符差異）。由 tools/update_protected.py 產生。
+42b0b2a655344630f9b4e165317a3544aaa5f7f2ef7d77c1595acf5de8c8aa39  scripts/guard.py
+2b7ad618d741dba1cecca39ae31792ad39187e36b883f7d0278296c01b269024  scripts/numcheck.py
+99a0381657cc302449152a40b79c62a70dfe747245ecabbcf80a1b650b279223  scripts/main.py
+b87833f5761375055a40e03da80e629e1c2b450af2c2ad48aa5df9db9c2a7cae  scripts/market.py
+2eb7028c8e1a426dce592d3ac71a659b622081bec3c6b240e1bdade88be9c340  scripts/publish.py

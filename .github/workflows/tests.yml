@@ -1,0 +1,31 @@
+name: Tests (自動測試)
+
+# 每次有人更新程式或測試就自動跑一次；沒過會在 Actions 與 commit 旁邊出現紅色叉叉，提醒先別相信這版。
+# 這個 workflow 不發布、不改 feed，也不使用任何 Secret。
+on:
+  push:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install feedparser requests tzdata edge-tts
+      - name: 跑所有測試
+        run: |
+          cd scripts
+          for f in ../tests/test_*.py; do
+            echo "=== $f ==="
+            python "$f" || exit 1
+          done

@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from watchlist import WATCH, LEAD
 
-__version__ = "1.10.3"
+__version__ = "1.10.4"
 log = logging.getLogger(__name__)
 WINDOW = 21
 SPOKEN_SECS = {"大盤", "AI 與半導體", "資安與數據中心", "貴金屬與關鍵礦產"}   # v1.10.3：口播只念這四組，其餘留在 R2
@@ -39,12 +39,23 @@ def _yahoo(sym: str) -> tuple[list[float], str]:
     # 否則最新日期會被誤判成前一天、整段價格被當成過期丟掉。
     closes = [(adj[i] if i < len(adj) and adj[i] is not None else raw[i]) for i in range(len(raw))]
     pairs = [(t, c) for t, c in zip(ts, closes) if c is not None]
+    # v1.10.4：收盤後最新一根有時間戳但收盤價與調整後收盤都是 null（11/13、11/17 價格整段消失的原因）。
+    # 這時用 meta 的 regularMarketPrice 補（只在「該價格的時間是美東 16:00 之後、且與這根同一天」時才補，避免拿到盤中價）。
+    meta = res.get("meta") or {}
+    rmp, rmt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if ts and rmp is not None and rmt and (not pairs or ts[-1] > pairs[-1][0]):
+        dt_last = datetime.fromtimestamp(ts[-1], _ET)
+        dt_rm = datetime.fromtimestamp(rmt, _ET)
+        if dt_rm.date() == dt_last.date() and (dt_rm.hour, dt_rm.minute) >= (16, 0):
+            pairs.append((ts[-1], float(rmp)))
     return [c for _, c in pairs], datetime.fromtimestamp(pairs[-1][0], _ET).date().isoformat()
 
 
 def _stooq(sym: str) -> tuple[list[float], str]:
     rows = [r for r in csv.DictReader(io.StringIO(_get(f"https://stooq.com/q/d/l/?s={sym.lower()}.us&i=d")))
             if r.get("Close") not in (None, "", "null")]
+    if not rows:
+        raise ValueError("stooq 沒有資料列（可能被限流或格式改變）")
     return [float(r["Close"]) for r in rows], rows[-1]["Date"]
 
 
@@ -171,7 +182,7 @@ def spoken(res: dict) -> str:
             parts.append(f"{sec}方面，" + "，".join(bits))
     if not parts:
         return ""
-    txt = "接下來看價格動向，以下都是過去 21 個交易日的收盤價變化。" + "；".join(parts) + "。"
+    txt = "先來看今天的大趨勢，以下都是過去 21 個交易日的收盤價變化。" + "；".join(parts) + "。"
     spoken_syms = {s for sec, syms in LEAD if sec in SPOKEN_SECS for s in syms}
     etf_hi = [r["sym"] for r in res["rows"] if r["kind"] == "etf" and r["state"] == "high" and r["sym"] in spoken_syms]
     etf_lo = [r["sym"] for r in res["rows"] if r["kind"] == "etf" and r["state"] == "low" and r["sym"] in spoken_syms]
@@ -181,16 +192,21 @@ def spoken(res: dict) -> str:
         txt += f"{_join(etf_hi)} 今天收盤創下近 21 個交易日的新高。"
     lo = [r["name"] for r in res["alerts"] if r["state"] == "low"]
     hi = [r["name"] for r in res["alerts"] if r["state"] == "high"]
-    cap = lambda xs: _join(xs[:5]) + (f" 等 {len(xs)} 檔，完整名單見文字版" if len(xs) > 5 else "")
-    if lo or hi:
-        txt += "觀察列表中，"
-        if lo:
-            txt += f"{cap(lo)} 的收盤價創下近 21 個交易日新低"
-        if lo and hi:
-            txt += "；"
-        if hi:
-            txt += f"{cap(hi)} 的收盤價創下近 21 個交易日新高"
-        txt += "。"
+    cut = False
+
+    def cap(xs):
+        nonlocal cut
+        if len(xs) > 5:
+            cut = True
+            return _join(xs[:5]) + f" 等共 {len(xs)} 檔"
+        return _join(xs)
+    segs = []
+    if lo:
+        segs.append(f"{cap(lo)}的收盤價創下近 21 個交易日新低")
+    if hi:
+        segs.append(f"{cap(hi)}的收盤價創下近 21 個交易日新高")
+    if segs:
+        txt += "觀察列表中，" + "；".join(segs) + "。" + ("完整名單見文字版。" if cut else "")
     return txt + "以上由程式依收盤價計算，僅供參考。"
 
 

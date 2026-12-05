@@ -16,7 +16,7 @@ import re
 import topics as T
 
 log = logging.getLogger(__name__)
-__version__ = "1.10.3"
+__version__ = "1.10.4"
 
 MINIMAL_BODY = "這一集的新聞整理沒有順利完成。我們不憑空補充內容，新聞來源請參考文字版頁面的連結。"
 MIN_DAILY = guard.MIN_BODY_CHARS
@@ -41,6 +41,8 @@ def _fix_english(body: str) -> tuple[str, list[str]]:
     body = re.sub(r"(?<![A-Za-z])alleged(?![A-Za-z])", "據稱", body)
     body = re.sub(r"(?<![A-Za-z])oil\s+prices?(?![A-Za-z])", "油價", body)
     body = re.sub(r"格林\s*ville", "格林維爾", body)
+    body = re.sub(r"(\d[\d,\.]*)\s*(million|billion|trillion)\s*USD(?![A-Za-z])", r"\1 \2 美元", body)
+    body = re.sub(r"(\d[\d,\.]*)\s*USD(?![A-Za-z])", r"\1 美元", body)
     body = re.sub(r"(\d[\d,\.]*)\s*percent\b", r"\1%", body)
     body = re.sub(r"(\d[\d,\.]*)\s*miles\b", r"\1 英里", body)
     for en, zh in _MONTHS.items():       # 只換「單獨出現的月份」，後面接數字（如 April 5）不動，避免弄壞日期句型
@@ -214,7 +216,8 @@ def build(now: datetime, mode: str, items: list[dict], digest: str = "", trace: 
         upd_line = U.spoken_line(slot.isoformat()) if mode == "daily" else ""
     except Exception:
         pass
-    parts = [frame.opening(now, mode, slot), body] + [x for x in (price_par, upd_line) if x] + [frame.closing(mode, used)]
+    # v1.10.4：價格動向（大趨勢）放在開場白之後、新聞之前；版本更新一句話仍放在新聞之後
+    parts = [frame.opening(now, mode, slot)] + ([price_par] if price_par else []) + [body] + ([upd_line] if upd_line else []) + [frame.closing(mode, used)]
     script = "\n\n".join(parts)
     return {"script": script, "body": body, "used": used, "report": report, "slot": slot,
             "mode": mode, "raw_len": raw_len, "pipe": pipe, "stats": stats, "cov_rows": cov_rows, "english_words": english_words,

@@ -5,9 +5,29 @@
 ② 在本檔最上方新增一段 ③ 一起 commit。
 Actions 日誌第一行會印出「版本：main x | analyzer x | publish x」，用來確認跑的是新程式碼；
 出現 `?` 代表那個檔案還是舊版（沒有 `__version__`）。
-各檔案目前版本：main／prices／episode／pipeline／guard／tts／version／updates 為 1.10.3、topics／trial 為 1.10.1、watchlist 為 1.10.0、fetcher 為 1.9.1、numcheck 為 1.7.1、frame 為 1.8.2、analyzer 為 1.7.0、其餘以各檔案內版本為準。
+各檔案目前版本：version 為 1.10.5、prices／episode／pipeline／topics／fetcher／updates 為 1.10.4、main／guard／tts 為 1.10.3、trial 為 1.10.1、watchlist 為 1.10.0、numcheck 為 1.7.1、frame 為 1.8.2、analyzer 為 1.7.0、其餘以各檔案內版本為準。
 
 ---
+
+## [1.10.5] — 2026-12-04　基建（不改播客內容）：讓 AI 施工員與參謀能安全上手
+- 新增 `AGENTS.md`（單一規則來源）與指標檔 `CLAUDE.md`、`.github/copilot-instructions.md`、`.cursor/rules/project.mdc`；`STATE.md`（目前狀態）、`TOOLS_LOG.md`（工具與參謀成績）。
+- 新增受保護檔案檢查：`PROTECTED.sha256` 記錄 guard、numcheck、main、market、publish 的雜湊，`tests/test_protected.py` 在 CI 比對（換行符差異已正規化）；有意改動時由人執行 `python tools/update_protected.py`。
+- 新增 `tools/make_review_packet.py`：把任務卡、改動清單、高風險標記、測試結果與 diff 打成「審稿包」給參謀（Grok、ChatGPT…）審；偵測到疑似金鑰會中止。
+- 新增 `docs/REVIEW_PROTOCOL.md`、`docs/ROADMAP_2026-12.md`、`docs/V2_DESIGN.md`；`.github/ISSUE_TEMPLATE/task-card.yml`（任務單範本）。
+- 新增 `tests/test_v1105.py`：檢查版本號一致（RELEASE／__version__／EXPECT 與各檔實際版本）、基建檔案齊全、保護清單涵蓋五個檔案、repo 內無疑似金鑰。
+- 只動 `scripts/version.py`（1.10.5）；其餘腳本、workflows、播客輸出皆未動。
+
+## [1.10.4] — 2026-11-19　依 11/17 試跑與 11/18 正式集（8:09，準時 14:00 PT）：穩定性修補
+- 價格動向移到開場白之後、新聞之前（「先來看今天的大趨勢」）；版本更新一句話仍在新聞之後。
+- 觀察列表句型修正：「…等共 8 檔的收盤價創下近 21 個交易日新低。完整名單見文字版。」（舊版會出現「文字版 的」）。
+- prices 1.10.4：Yahoo 收盤後最新一根的收盤價與調整後收盤都是 null 時（11/13、11/17 價格缺席的原因），改用 `meta.regularMarketPrice`，且只在美東 16:00 後、與該根同一天才採用；Stooq 空資料改拋明確錯誤（原本 IndexError）。
+- topics 1.10.4：專業媒體（來源預設不是 C 類）的文章若只被泛用字推向 C 類，歸回該媒體的細項（Rigzone 的油氣併購不再進大盤）；標題有 `metals refinery／smelter／processing／production` 歸貴金屬與關鍵礦產。
+- pipeline 1.10.4：跨主題去重——同一事件（標題有意義字詞重疊 ≥3）已在前面的主題收過，後面的主題不再收（Nvidia 賣 Nokia 持股不再講兩次）。
+- episode 1.10.4：`104 billion USD`／`3 USD` 轉成「美元」。
+- fetcher 1.10.4：過濾「人物／公司頁」標題（「某某 - 來源」且名稱 ≤4 字，例如 SDxCentral 人物頁）；Nasdaq 逾時由 30 秒改 8 秒。
+- 新增 `.github/workflows/tests.yml`：每次更新 scripts／tests 自動跑 tests/test_*.py，沒過會顯示紅叉；不發布、不使用 Secret。
+- 新增 tests/test_v1104.py（含 test_v1103.py 一併自動執行）。
+- 未動：數字核對、AI 審稿、保底稿、發布時刻、guard／tts／main（1.10.3）。
 
 ## [1.10.3] — 2026-11-14　依試跑 #22（9:08／mp3 9:12）：縮短、不再串錯事件
 - 縮短（目標全集 9 分鐘內）：

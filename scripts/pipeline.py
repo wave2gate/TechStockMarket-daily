@@ -16,7 +16,7 @@ import logging, os, re, time
 import analyzer as A
 import topics as T
 
-__version__ = "1.10.3"
+__version__ = "1.10.4"
 log = logging.getLogger(__name__)
 
 # feed＝每組最多送給 AI 幾則素材（依來源輪流取，關注公司優先）；pick＝AI 挑出幾則筆記
@@ -272,8 +272,19 @@ def build_daily(items: list[dict], date: str, trace: list | None = None) -> dict
     got: list[tuple[str, list[dict]]] = []
     info: list[dict] = []
     safe_src: list[tuple[str, list[dict], str]] = []
+    kept_sigs: list[set[str]] = []                # v1.10.4：跨主題去重（同一事件已在前面的主題講過，後面的主題就不再收）
     for g in GROUPS:
         notes, prov, model = _notes_for_group(items, g, trace)
+        fresh = []
+        for r in notes:
+            sg = _sig(r["fact"])
+            if any(len(sg & k) >= 3 for k in kept_sigs):
+                log.info(f"   跨主題重複，略過（{g['short']}）：{r['fact'][:60]}")
+                continue
+            fresh.append(r)
+        notes = fresh
+        for r in notes:
+            kept_sigs.append(_sig(r["fact"]))
         if notes:
             got.append((g["short"], notes))
             info.append({"name": g["short"], "provider": prov, "model": model, "planned": g["provider"]})

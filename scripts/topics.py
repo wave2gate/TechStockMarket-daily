@@ -8,7 +8,7 @@
 """
 import re
 
-__version__ = "1.10.1"
+__version__ = "1.10.4"
 try:
     from version import RELEASE as _REL
 except Exception:                                  # 沒有 version.py 時不讓整個流程壞掉
@@ -129,7 +129,7 @@ for _k, _b in BUCKETS.items():
 # Mining.com 與 Northern Miner 是礦業專門媒體，不受此限。
 _METAL_TITLE = re.compile(
     r"(?<![a-z0-9])(gold|silver|platinum|palladium|bullion|copper|uranium|lithium|nickel|cobalt|rare earths?|critical minerals?|"
-    r"graphite|tungsten|antimony|gallium|germanium|miners?|mining|mines?|enrichment|stockpiles?|"
+    r"metals?|graphite|tungsten|antimony|gallium|germanium|miners?|mining|mines?|enrichment|stockpiles?|"
     r"newmont|barrick|agnico|kinross|wheaton|freeport|mp materials|cameco|centrus|rio tinto|bhp|teck|glencore|albemarle|"
     r"hecla|coeur|energy fuels)(?![a-z0-9])")
 _MINING_ONLY = {"Mining.com", "Northern Miner"}
@@ -146,6 +146,14 @@ def classify(item: dict) -> str:
     if hint:
         scores[hint] = scores.get(hint, 0) + 1.0
     _t = str(item.get("title", "")).lower()
+    # v1.10.4：專業媒體（來源預設不是 C 類）的文章，若關鍵詞只把它推向 C 類（併購、財報等泛用字），就歸回該媒體的專業細項
+    # （例：Rigzone 的「Canadian Natural 收購 Advantage Energy」是油氣新聞，不是大盤）。
+    if hint and not hint.startswith("C") and scores:
+        _best = max(scores, key=lambda k: (scores[k], -PRIORITY.index(k)))
+        if _best.startswith("C"):
+            scores[hint] = scores[_best] + 0.1
+    if re.search(r"metals?\s+(refinery|smelter|processing|production)", _t):
+        scores["M2"] = scores.get("M2", 0) + 3.0
     if (item.get("source") not in _MINING_ONLY and not _METAL_TITLE.search(_t)) or re.search(r"\b(theft|stolen|police)\b", _t):
         for k in ("M1", "M2", "M3"):
             scores.pop(k, None)         # 標題與金屬無關：不歸入貴金屬與礦產（改歸其他細項，沒有線索就是 X）

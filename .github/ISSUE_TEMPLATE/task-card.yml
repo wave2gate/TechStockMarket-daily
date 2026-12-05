@@ -1,0 +1,37 @@
+name: 任務單（給 AI 工人）
+description: 一張任務單 = 一個可驗收的小任務
+title: "[T-] "
+labels: ["task"]
+body:
+  - type: input
+    id: goal
+    attributes:
+      label: 目標（一句話）
+    validations: {required: true}
+  - type: textarea
+    id: io
+    attributes:
+      label: 輸入／輸出（要什麼資料、交什麼檔案、放哪裡）
+    validations: {required: true}
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 驗收（可自動執行的測試或指令；通過才算完成）
+    validations: {required: true}
+  - type: textarea
+    id: forbidden
+    attributes:
+      label: 禁區（不准改的檔案；預設見 AGENTS.md）
+  - type: input
+    id: budget
+    attributes:
+      label: 預算（最多重試幾次／最多多久／最多多少額度）
+  - type: dropdown
+    id: size
+    attributes:
+      label: 層級
+      options: ["小版（只修錯）", "中版（新功能，預設關閉）", "大版（結構改動）", "Lab（不影響發布）"]
+  - type: input
+    id: worker
+    attributes:
+      label: 指派的工具（一個任務一個工具）

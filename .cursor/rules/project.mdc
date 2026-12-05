@@ -1,0 +1,6 @@
+---
+description: 專案共同規則指標
+alwaysApply: true
+---
+所有規則在根目錄 `AGENTS.md`，開始任何修改前先完整閱讀並遵守。
+重點：受保護檔案（scripts/guard.py、numcheck.py、main.py、market.py、publish.py）不准改；不碰金鑰；改完在 scripts/ 跑 tests；一個任務一個改動。

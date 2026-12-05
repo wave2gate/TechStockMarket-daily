@@ -3,7 +3,7 @@
 新增官方來源：聯準會、勞工統計局；Google News RSS 只當作標題備援（無摘要）。
 新網址未必都有效，試跑 Summary 的「來源診斷」會逐一列出。
 """
-__version__ = "1.9.1"
+__version__ = "1.10.4"
 import html as _html, re, time, logging
 from datetime import datetime, timedelta, timezone
 
@@ -174,7 +174,7 @@ FALLBACKS = {
     "Northern Miner":    [_gnews("site:northernminer.com")],
     "The Record":        [_gnews("site:therecord.media")],
 }
-TIMEOUT = {"Nasdaq": 30}
+TIMEOUT = {"Nasdaq": 8}
 MAX_AGE_H.update({"Krebs on Security": 72, "BleepingComputer": 36, "The Hacker News": 36, "SecurityWeek": 48, "Dark Reading": 48,
                   "CISA Advisories": 168, "Data Center Knowledge": 72, "Semiconductor Engineering": 48, "EE Times": 48, "SpaceNews": 48, "Via Satellite": 72, "POWER Magazine": 72,
                   "Mining.com": 36, "Kitco": 36, "Northern Miner": 72, "The Record": 48, "Microsoft Security": 168, "Canary Media": 72, "Data Center Dynamics": 48, "EIA Today in Energy": 168, "OilPrice.com": 36, "Rigzone": 36,"Federal Reserve": 240, "BLS": 240, "Utility Dive": 48, "Electrek": 36, "Mobile World Live": 72})
@@ -210,6 +210,9 @@ def _parse(url: str, label: str) -> list[dict]:
             if pub < cutoff:
                 continue
             _title = _html.unescape(re.sub(r"<[^>]+>", " ", getattr(e, "title", ""))).strip()
+            _suf = f" - {base}"
+            if _title.endswith(_suf) and len(_title[:-len(_suf)].split()) <= 4:     # v1.10.4：人物簡介／公司頁（例如「Yan Sorkin - SDxCentral」）不是新聞
+                continue
             if len(_title) < 8 or "{" in _title or "}" in _title:       # v1.9.1：壞掉的範本標題（例如 {PAGE_DESCRIPTION}）不收
                 continue
             items.append({
