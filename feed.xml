@@ -20,6 +20,45 @@
   <atom:link href="https://pub-ac082a3f79b84343bc7b03ccadea7892.r2.dev/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
+      <title>2026年12月11日 美股科技收盤簡報</title>
+      <description>先來看今天的大趨勢，以下都是過去 21 個交易日的收盤價變化。大盤方面，SPY 下跌 6.8%，QQQ 下跌 6.9%；AI 與半導體方面，SMH 下跌 14.9%；資安與數據中心方面，CIBR 上漲 10.0%；貴金屬與關鍵礦產方面，GLD 下跌 4.0%，COPX 下跌 14.1%。觀察列表中，Microsoft、Apple、T-Mobile、GE Vernova 與 Constellation Energy 等共 8 檔的收盤價創下近 21 個交易日新低；Meta的收盤價創下近 21 個交易日新高。完整名單見文字版。以上由程式依收盤價計算，僅供參考。
+
+本集統計：共 32 則新聞（共通 5、AI 與半導體 6、太空與下一代通訊 3、資安與數據中心基礎設施 3、電信 4、電力與電網 5、油氣 3、貴金屬與關鍵礦產 3）。
+
+全文與新聞來源：https://pub-ac082a3f79b84343bc7b03ccadea7892.r2.dev/t/zh-TW/20261211.html
+
+首先來看大盤與總體經濟的動態。Netflix以大約 3.8 billion 美元的中標金額，贏得了2030年與2034年世界盃美國地區的轉播權。Planet Labs公布了第三季財報，管理層指出合約簽署時間點的因素，預期第四季營收將低於市場共識。受此影響，Planet Labs PBC的股價在週五早盤大跌。Broadcom股價在晶片股普遍反彈中表現突出，顯示投資人重新審視其強勁的盈餘表現。不過，單日的反彈並未化解市場對AI融資以及聯準會動向的擔憂。在週四的賣壓之後，投資人調整情緒，使得股市期貨保持平穩。根據Glassnode的一項最新研究顯示，11月期間，加密貨幣交易所上與股票、ETF以及大宗商品掛鉤的永續期貨交易量達到 1.1 trillion 美元。
+
+接下來看 AI 與半導體。Broadcom公布了破紀錄的第四季營收，主要由強勁的AI晶片與軟體需求所帶動。這項表現顯示市場對AI晶片的需求相當強勁。華爾街對Broadcom的興趣增加，使其逐漸成為市場上備受青睞的AI晶片投資標的。StoneX在12月11日維持NVIDIA的買進評等，但將目標價從 270 美元下調至 200 美元，該價格仍較現價高出56%。這樣的樂觀展望暗示NVIDIA股價具備相當的上漲潛力。Nvidia目前的股價大約比其歷史高點低了44%。Micron股價在今天再度出現漲勢。College Station ISD的信託人已經批准了TSMC的稅務協議。
+
+接下來關注太空與下一代通訊。Chanos &amp; Company的總裁兼創辦人Jim Chanos表示，Tesla與SpaceX之間破裂的合併談判對SpaceX而言毫無意義。Verizon投入 8 billion 美元來擴展其光纖與頻譜的覆蓋範圍。Samsung透過vRAN的部署，助推Verizon邁向6G發展。
+
+再來是資訊安全與數據中心設施。威脅情報公司Previdian觀測到，有威脅行為者針對新修補的Microsoft HTTP.sys漏洞（稱為IIS2Bleed、CVE-2026-145705、CVSS評分7.5）進行探測，而NemesIIS攻擊已經侵入超過3,200台伺服器。Microsoft發布了更新，修補Windows及相關軟體中超過1,300個安全漏洞，這是Redmond有史以來規模第二大的Patch Tuesday，並警告攻擊者正在利用Outlook Web Access中尚未修補的重大漏洞來讀取或發送電子郵件。CISA基於主動利用的證據，將四個新漏洞，包含CVE-2026-0342 Palo Alto PAN-OS漏洞與CVE-2026-105519 Microsoft Windows漏洞，加入已知被利用漏洞目錄中。
+
+接下來看電信運營商與供應鏈。AT&amp;T執行長表示，Elon Musk在挑戰電信巨頭時將會非常積極，並押注光纖能為自家公司帶來超越Starlink的優勢。Verizon執行長指出，由mmWave支援的FWA服務現在將於2027年初推出。AT&amp;T與AST SpaceMobile宣布成功完成首次VoLTE通話，在衛星與地面網路之間進行無縫交接，這可能塑造未來多年的連線發展。Fidium加入Verizon、AT&amp;T與Lumen的行列，著手淘汰以銅線為基礎的服務，目前在七個州的部份地區已展開銅線停用計畫。
+
+電力與電網方面，Otero County委員會已批准金額最高達 468 million 美元的新墨西哥州工業收益債券，用以支持由NextEra Energy開發位於美國新墨西哥州阿拉莫戈多南部的兩個能源儲存專案。彭博新能源財經指出，全球電網資本支出在2050年之前可能達到 16.5 trillion 美元，同時投資方向也正在轉移。CoreWeave正加入Fontainebleau Digital與Warfield 18 LLC的行列，成為位於佛羅里達州Indiantown一座192.5MW數據中心的開發夥伴。德州電網營運商對數據中心專案進行的稽核顯示，這類建設多半帶有投機性質，且高度依賴電網供應的電力。隨著AI伺服器機架接近百萬瓦規模，800 VDC正逐漸成為更有效率的電力架構，但連接器、保護機制與標準仍然是主要的關鍵阻礙。
+
+油氣與油價方面，中東地區如果發生重大的軍事升級，將會抹去先前推低原油價格的石油供應預測。在以色列總理Benjamin Netanyahu遭罷免以及眾議院通過決議限制美國軍事參與後，布蘭特原油價格下跌幅度達到7.1%。週五原油價格急跌，帶動美國主要航空公司股價大漲，讓投資人有新的理由重新關注這個在2026年持續受到高漲燃料開支困擾的產業。
+
+最後看到貴金屬與關鍵礦產。德州以 500 million 美元購入黃金條塊，審計長表示美國法定貨幣已不再值得信賴。HUB Cyber Security尋求與Brazilian Transition Metals進行 350 million 美元的交易。Kennametal簽署了烏干達的鎢供應協議。
+
+市場波動來自技術面、消息面、機構資金等多重因素，請勿單憑新聞買賣股票，投資需謹慎。
+
+無論走勢如何，請保持規律的作息與適度的運動，長期的心態比短線的漲跌更重要。
+
+最後交代一下這一集的製作。新聞整理方面，Google 的 Gemini 模型負責大盤與總體經濟、資訊安全與數據中心設施、電力與電網；OpenAI 開源的 gpt-oss 模型（在 Groq 平台上執行）負責AI 與半導體、電信運營商與供應鏈、貴金屬與關鍵礦產；Meta 的 Llama 模型（在 Cloudflare 平台上執行）負責太空與下一代通訊、油氣與油價；全文由Google 的 Gemini 模型統稿；成稿再由OpenAI 開源的 gpt-oss 模型（在 Groq 平台上執行）對照新聞審查；另外由程式逐句核對數字；語音由微軟 Edge 的合成語音朗讀。內容僅供參考，如有疏漏，歡迎指正。
+
+祝各位身體健康、投資順利，闔家平安，神愛世人，耶穌愛您，我們明天見！
+
+本內容由 AI 協助整理並以合成語音播出，僅供參考，不構成投資建議。</description>
+      <content:encoded><![CDATA[<p>先來看今天的大趨勢，以下都是過去 21 個交易日的收盤價變化。大盤方面，SPY 下跌 6.8%，QQQ 下跌 6.9%；AI 與半導體方面，SMH 下跌 14.9%；資安與數據中心方面，CIBR 上漲 10.0%；貴金屬與關鍵礦產方面，GLD 下跌 4.0%，COPX 下跌 14.1%。觀察列表中，Microsoft、Apple、T-Mobile、GE Vernova 與 Constellation Energy 等共 8 檔的收盤價創下近 21 個交易日新低；Meta的收盤價創下近 21 個交易日新高。完整名單見文字版。以上由程式依收盤價計算，僅供參考。</p><p>本集統計：共 32 則新聞（共通 5、AI 與半導體 6、太空與下一代通訊 3、資安與數據中心基礎設施 3、電信 4、電力與電網 5、油氣 3、貴金屬與關鍵礦產 3）。</p><p>全文與新聞來源：<a href="https://pub-ac082a3f79b84343bc7b03ccadea7892.r2.dev/t/zh-TW/20261211.html">https://pub-ac082a3f79b84343bc7b03ccadea7892.r2.dev/t/zh-TW/20261211.html</a></p><p>首先來看大盤與總體經濟的動態。Netflix以大約 3.8 billion 美元的中標金額，贏得了2030年與2034年世界盃美國地區的轉播權。Planet Labs公布了第三季財報，管理層指出合約簽署時間點的因素，預期第四季營收將低於市場共識。受此影響，Planet Labs PBC的股價在週五早盤大跌。Broadcom股價在晶片股普遍反彈中表現突出，顯示投資人重新審視其強勁的盈餘表現。不過，單日的反彈並未化解市場對AI融資以及聯準會動向的擔憂。在週四的賣壓之後，投資人調整情緒，使得股市期貨保持平穩。根據Glassnode的一項最新研究顯示，11月期間，加密貨幣交易所上與股票、ETF以及大宗商品掛鉤的永續期貨交易量達到 1.1 trillion 美元。</p><p>接下來看 AI 與半導體。Broadcom公布了破紀錄的第四季營收，主要由強勁的AI晶片與軟體需求所帶動。這項表現顯示市場對AI晶片的需求相當強勁。華爾街對Broadcom的興趣增加，使其逐漸成為市場上備受青睞的AI晶片投資標的。StoneX在12月11日維持NVIDIA的買進評等，但將目標價從 270 美元下調至 200 美元，該價格仍較現價高出56%。這樣的樂觀展望暗示NVIDIA股價具備相當的上漲潛力。Nvidia目前的股價大約比其歷史高點低了44%。Micron股價在今天再度出現漲勢。College Station ISD的信託人已經批准了TSMC的稅務協議。</p><p>接下來關注太空與下一代通訊。Chanos &amp; Company的總裁兼創辦人Jim Chanos表示，Tesla與SpaceX之間破裂的合併談判對SpaceX而言毫無意義。Verizon投入 8 billion 美元來擴展其光纖與頻譜的覆蓋範圍。Samsung透過vRAN的部署，助推Verizon邁向6G發展。</p><p>再來是資訊安全與數據中心設施。威脅情報公司Previdian觀測到，有威脅行為者針對新修補的Microsoft HTTP.sys漏洞（稱為IIS2Bleed、CVE-2026-145705、CVSS評分7.5）進行探測，而NemesIIS攻擊已經侵入超過3,200台伺服器。Microsoft發布了更新，修補Windows及相關軟體中超過1,300個安全漏洞，這是Redmond有史以來規模第二大的Patch Tuesday，並警告攻擊者正在利用Outlook Web Access中尚未修補的重大漏洞來讀取或發送電子郵件。CISA基於主動利用的證據，將四個新漏洞，包含CVE-2026-0342 Palo Alto PAN-OS漏洞與CVE-2026-105519 Microsoft Windows漏洞，加入已知被利用漏洞目錄中。</p><p>接下來看電信運營商與供應鏈。AT&amp;T執行長表示，Elon Musk在挑戰電信巨頭時將會非常積極，並押注光纖能為自家公司帶來超越Starlink的優勢。Verizon執行長指出，由mmWave支援的FWA服務現在將於2027年初推出。AT&amp;T與AST SpaceMobile宣布成功完成首次VoLTE通話，在衛星與地面網路之間進行無縫交接，這可能塑造未來多年的連線發展。Fidium加入Verizon、AT&amp;T與Lumen的行列，著手淘汰以銅線為基礎的服務，目前在七個州的部份地區已展開銅線停用計畫。</p><p>電力與電網方面，Otero County委員會已批准金額最高達 468 million 美元的新墨西哥州工業收益債券，用以支持由NextEra Energy開發位於美國新墨西哥州阿拉莫戈多南部的兩個能源儲存專案。彭博新能源財經指出，全球電網資本支出在2050年之前可能達到 16.5 trillion 美元，同時投資方向也正在轉移。CoreWeave正加入Fontainebleau Digital與Warfield 18 LLC的行列，成為位於佛羅里達州Indiantown一座192.5MW數據中心的開發夥伴。德州電網營運商對數據中心專案進行的稽核顯示，這類建設多半帶有投機性質，且高度依賴電網供應的電力。隨著AI伺服器機架接近百萬瓦規模，800 VDC正逐漸成為更有效率的電力架構，但連接器、保護機制與標準仍然是主要的關鍵阻礙。</p><p>油氣與油價方面，中東地區如果發生重大的軍事升級，將會抹去先前推低原油價格的石油供應預測。在以色列總理Benjamin Netanyahu遭罷免以及眾議院通過決議限制美國軍事參與後，布蘭特原油價格下跌幅度達到7.1%。週五原油價格急跌，帶動美國主要航空公司股價大漲，讓投資人有新的理由重新關注這個在2026年持續受到高漲燃料開支困擾的產業。</p><p>最後看到貴金屬與關鍵礦產。德州以 500 million 美元購入黃金條塊，審計長表示美國法定貨幣已不再值得信賴。HUB Cyber Security尋求與Brazilian Transition Metals進行 350 million 美元的交易。Kennametal簽署了烏干達的鎢供應協議。</p><p>市場波動來自技術面、消息面、機構資金等多重因素，請勿單憑新聞買賣股票，投資需謹慎。</p><p>無論走勢如何，請保持規律的作息與適度的運動，長期的心態比短線的漲跌更重要。</p><p>最後交代一下這一集的製作。新聞整理方面，Google 的 Gemini 模型負責大盤與總體經濟、資訊安全與數據中心設施、電力與電網；OpenAI 開源的 gpt-oss 模型（在 Groq 平台上執行）負責AI 與半導體、電信運營商與供應鏈、貴金屬與關鍵礦產；Meta 的 Llama 模型（在 Cloudflare 平台上執行）負責太空與下一代通訊、油氣與油價；全文由Google 的 Gemini 模型統稿；成稿再由OpenAI 開源的 gpt-oss 模型（在 Groq 平台上執行）對照新聞審查；另外由程式逐句核對數字；語音由微軟 Edge 的合成語音朗讀。內容僅供參考，如有疏漏，歡迎指正。</p><p>祝各位身體健康、投資順利，闔家平安，神愛世人，耶穌愛您，我們明天見！</p><p><em>本內容由 AI 協助整理並以合成語音播出，僅供參考，不構成投資建議。</em></p>]]></content:encoded>
+      <pubDate>Fri, 11 Dec 2026 22:00:00 +0000</pubDate>
+      <guid>https://pub-ac082a3f79b84343bc7b03ccadea7892.r2.dev/ep_20261211.mp3</guid>
+      <enclosure url="https://pub-ac082a3f79b84343bc7b03ccadea7892.r2.dev/ep_20261211.mp3" length="3047472" type="audio/mpeg"/>
+      <itunes:explicit>no</itunes:explicit>
+    </item>
+    <item>
       <title>2026年12月10日 美股科技收盤簡報</title>
       <description>先來看今天的大趨勢，以下都是過去 21 個交易日的收盤價變化。大盤方面，SPY 下跌 7.4%，QQQ 下跌 8.4%；AI 與半導體方面，SMH 下跌 18.4%；資安與數據中心方面，CIBR 上漲 10.3%；貴金屬與關鍵礦產方面，GLD 下跌 7.4%，COPX 下跌 17.3%。觀察列表中，Microsoft、Apple、ASML、GE Vernova 與 Constellation Energy 等共 6 檔的收盤價創下近 21 個交易日新低。完整名單見文字版。以上由程式依收盤價計算，僅供參考。
 
