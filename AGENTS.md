@@ -6,7 +6,7 @@
 1. **一個任務、一個改動**：只做任務單寫的事，不順手重構、不改命名、不整理格式。
 2. **受保護檔案不准修改**：`scripts/guard.py`、`scripts/numcheck.py`、`scripts/main.py`、`scripts/market.py`、`scripts/publish.py`（數字核對、AI 審稿、保底稿、發布時刻、休市日曆）。`tests/test_protected.py` 會檢查；要改必須由人類明確同意並更新 `PROTECTED.sha256`。
 3. **不准碰金鑰**：不要在任何檔案寫入 API 金鑰、權杖、密碼；不要讀取、印出或要求 Secrets；不要修改 `.github/workflows/publish.yml`、`trial.yml`。
-4. **改完一定要跑測試**：在 `scripts/` 目錄執行 `for f in ../tests/test_*.py; do python "$f" || exit 1; done`，全部通過才算完成。
+4. **改完一定要跑測試**：在專案根目錄執行 `python tools/run_tests.py`（Windows、Mac、Linux 通用；不要用 bash 語法的迴圈），最後一行是「全部通過」才算完成。
 5. **不要編造結果**：沒跑過的測試不要說跑過；沒法驗證的事要明說。
 6. **不要刪除或弱化測試**去讓測試通過。
 7. **版本與紀錄**：若任務單要求發版，同步更新 `scripts/version.py`（RELEASE 與 EXPECT）、`scripts/updates.py`、`CHANGELOG.md`。沒要求就不要動版本號。
