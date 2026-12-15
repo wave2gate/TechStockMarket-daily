@@ -1,0 +1,10 @@
+# Python 執行時自動產生，不要提交
+__pycache__/
+*.py[cod]
+# 金鑰與本機設定，永遠不要提交
+.env
+.env.*
+.venv/
+# 系統雜檔
+.DS_Store
+Thumbs.db
